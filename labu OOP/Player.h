@@ -2,20 +2,31 @@
 #define PLAYER_H
 
 #include <string>
-
-using namespace std;
+#include <iostream>
 
 class Player {
 private:
-    string name;
+    std::string name;
     int hp;
+    static int count;
 
 public:
     Player();
-    Player(string n, int h = 100);
+    Player(std::string n, int h = 100);
+    Player(const Player& other);
+    Player(Player&& other);
     ~Player();
 
-    void show();
+    void show() const;
+    void setHp(int hp);
+
+    static int getCount();
+
+    Player operator+(const Player& other);
+    Player operator-();
+
+    friend std::ostream& operator<<(std::ostream& os, const Player& p);
+    friend std::istream& operator>>(std::istream& is, Player& p);
 };
 
 #endif

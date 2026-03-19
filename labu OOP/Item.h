@@ -2,20 +2,29 @@
 #define ITEM_H
 
 #include <string>
-
-using namespace std;
+#include <iostream>
 
 class Item {
 private:
-    string name;
+    std::string name;
     int bonus;
+    static int count;
 
 public:
     Item();
-    Item(string n, int b = 10);
+    Item(std::string n, int b = 10);
+    Item(const Item& other);
+    Item(Item&& other);
     ~Item();
 
-    void show();
+    void show() const;
+
+    static int getCount();
+
+    Item operator+(const Item& other);
+    Item operator-();
+
+    friend std::ostream& operator<<(std::ostream& os, const Item& i);
 };
 
 #endif

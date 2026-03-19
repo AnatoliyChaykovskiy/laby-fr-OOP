@@ -2,20 +2,29 @@
 #define ENEMY_H
 
 #include <string>
-
-using namespace std;
+#include <iostream>
 
 class Enemy {
 private:
-    string type;
+    std::string type;
     int dmg;
+    static int count;
 
 public:
     Enemy();
-    Enemy(string t, int d = 15);
+    Enemy(std::string t, int d = 15);
+    Enemy(const Enemy& other);
+    Enemy(Enemy&& other);
     ~Enemy();
 
-    void show();
+    void show() const;
+
+    static int getCount();
+
+    Enemy operator+(const Enemy& other);
+    Enemy operator-();
+
+    friend std::ostream& operator<<(std::ostream& os, const Enemy& e);
 };
 
 #endif
