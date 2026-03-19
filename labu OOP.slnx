@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="labu OOP/labu OOP.vcxproj" />
+  <Project Path="labu OOP/labu OOP.vcxproj" Id="3d2c1a29-db23-41ba-9d7f-dc69cd1e5e97" />
 </Solution>

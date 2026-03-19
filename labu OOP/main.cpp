@@ -3,23 +3,30 @@
 #include "Item.h"
 #include "Enemy.h"
 
-using namespace std;
-
 int main() {
 
-    Player p1("Knight", 120);
-    Item i1("Sword", 25);
-    Enemy e1("Orc", 30);
+    Player p1("Knight", 100);
+    Player p2 = p1;
+    Player p3 = std::move(p1);
 
-    cout << endl;
+    const Player p4("Const", 200);
+    p4.show();
 
-    p1.show();
-    cout << endl;
+    std::cout << "Players: " << Player::getCount() << std::endl;
 
-    i1.show();
-    cout << endl;
+    Player p5("A", 50), p6("B", 70);
+    Player p7 = p5 + p6;
+    Player p8 = -p5;
 
-    e1.show();
+    std::cout << p7 << std::endl;
+
+    Item i1("Sword", 20), i2("Shield", 10);
+    Item i3 = i1 + i2;
+    std::cout << i3 << std::endl;
+
+    Enemy e1("Orc", 30), e2("Goblin", 15);
+    Enemy e3 = e1 + e2;
+    std::cout << e3 << std::endl;
 
     return 0;
 }
